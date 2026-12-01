@@ -39,7 +39,7 @@ export function EnquiryPopup() {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.current?.close()
       }
     }}>
-    <header><h2 id="enquiry-title">Project enquiry</h2>
+    <header><h2 id="enquiry-title">Get a free audit</h2>
       <button autoFocus type="button" className="enquiry-close" aria-label="Close enquiry" onClick={() => dialog.current?.close()}>×</button>
     </header>
     <ContactForm compact />
