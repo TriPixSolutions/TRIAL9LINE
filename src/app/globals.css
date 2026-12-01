@@ -1136,13 +1136,14 @@ body:has(.enquiry-dialog[open]) { overflow: hidden; }
 .enquiry-dialog header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
 .enquiry-dialog header #enquiry-title { font-size: 28px; line-height: 1.05; letter-spacing: -.045em; }
 .enquiry-close { flex: none; width: 30px; height: 30px; margin: -4px -5px 0 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: 21px; line-height: 1; cursor: pointer; }
+.enquiry-close:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
 .enquiry-dialog .form-fields { grid-template-columns: 1fr; gap: 13px; }
 .enquiry-dialog .form-field { gap: 6px; }
 .enquiry-dialog .form-field label { font-size: 13px; line-height: 1.35; }
 .enquiry-dialog .form-field input { min-height: 0; height: 46px; padding: 0 13px; border-radius: 3px; background: #fff; font-size: 15px; }
 .enquiry-dialog .form-submit { justify-content: center; min-height: 48px; margin-top: 18px; padding: 0 16px; font-size: 14px; }
 .enquiry-dialog .form-submit .arrow-icon { display: none; }
-.audit-privacy { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.45; text-align: center; }
+.audit-privacy { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: center; }
 .audit-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 390px) {
   .enquiry-dialog { padding: 20px; }
