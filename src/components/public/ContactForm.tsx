@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { inquirySchema, type InquiryInput } from '@/lib/inquiries'
+import { validPhone } from '@/lib/meeting-slots'
 import { Arrow } from './Studio'
-const auditInquirySchema = inquirySchema.refine(data => Boolean(data.phone?.trim()), {
+const auditInquirySchema = inquirySchema.refine(data => validPhone(data.phone || ''), {
   path: ['phone'],
-  message: 'Please complete this field.',
+  message: 'Enter a valid phone number.',
 })
 const serviceMap: Record<string, InquiryInput['serviceInterest']> = {
   'website-designing': 'website-designing',
@@ -30,7 +31,7 @@ export function ContactForm({ initialService = 'not-sure', compact = false }: { 
     if (state === 'submitting') return
     setState('submitting'); setError('')
     try {
-      const response = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      const response = await fetch(compact ? '/api/audit-request' : '/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       const result = await response.json()
       if (!response.ok || !result.success) throw new Error(result.error || 'Your inquiry couldn’t be sent. Your details are still here—please try again.')
       setState('success')

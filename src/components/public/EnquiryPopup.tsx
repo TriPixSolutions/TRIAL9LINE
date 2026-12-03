@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { ContactForm } from './ContactForm'
 
 const seenKey = 'trail9ine-enquiry-shown'
 
 export function EnquiryPopup() {
   const path = usePathname()
+  const router = useRouter()
   const dialog = useRef<HTMLDialogElement>(null)
   const shown = useRef(false)
   const [visible, setVisible] = useState(false)
@@ -43,5 +44,15 @@ export function EnquiryPopup() {
       <button autoFocus type="button" className="enquiry-close" aria-label="Close enquiry" onClick={() => dialog.current?.close()}>×</button>
     </header>
     <ContactForm compact />
+    <div className="audit-alternatives">
+      <span>or</span>
+      <a className="direct-call" href="tel:+12896236463"><span aria-hidden="true">☎</span> Call us now: +1 (289) 623-6463</a>
+      <a href="/contact#schedule-meeting" onClick={event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        dialog.current?.close()
+        router.push('/contact#schedule-meeting')
+      }}>Prefer to pick a time? Schedule a discovery meeting →</a>
+    </div>
   </dialog>
 }

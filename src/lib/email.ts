@@ -8,6 +8,7 @@ export interface InquiryEmailPayload {
   phone?: string | null
   serviceInterest: string
   message: string
+  createdAt?: string
 }
 
 function escapeHtml(unsafe: string): string {
@@ -20,7 +21,7 @@ function escapeHtml(unsafe: string): string {
 }
 
 export function defaultInquiryRecipient() {
-  return process.env.BUSINESS_NOTIFICATION_EMAIL?.trim() || 'info@trail9ine.ca'
+  return process.env.ADMIN_NOTIFICATION_EMAIL?.trim() || process.env.BUSINESS_NOTIFICATION_EMAIL?.trim() || 'info@trail9ine.ca'
 }
 
 export async function sendInquiryNotification(payload: InquiryEmailPayload, idempotencyKey?: string, recipient = defaultInquiryRecipient()): Promise<{
@@ -29,16 +30,18 @@ export async function sendInquiryNotification(payload: InquiryEmailPayload, idem
   error?: string
 }> {
   const apiKey = process.env.RESEND_API_KEY
-  const sender = process.env.RESEND_SENDER_EMAIL || 'TRAIL9INE MEDIA <info@trail9ine.ca>'
+  const sender = process.env.RESEND_FROM_EMAIL || process.env.RESEND_SENDER_EMAIL || 'TRAIL9INE MEDIA <info@trail9ine.ca>'
   const adminBaseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 
-  const subject = `[New Inquiry] ${payload.businessName} (${payload.reference})`
+  const meeting = payload.businessName === 'Discovery meeting'
+  const subject = `[${meeting ? 'New Discovery Meeting' : payload.businessName === 'Free audit request' ? 'Free Audit Request' : 'New Inquiry'}] ${payload.fullName.replace(/[\r\n]+/g, ' ')} (${payload.reference})`
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #1a1c1e; line-height: 1.5;">
       <div style="background: linear-gradient(135deg, #682568, #27234D); padding: 24px; border-radius: 8px 8px 0 0; color: #FAF9FC;">
         <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8;">TRAIL9INE MEDIA — Inquiry Notification</span>
         <h1 style="margin: 8px 0 0 0; font-size: 24px; font-weight: 700;">${escapeHtml(payload.businessName)}</h1>
         <p style="margin: 4px 0 0 0; font-size: 14px; opacity: 0.9;">Ref: ${escapeHtml(payload.reference)}</p>
+        ${payload.createdAt ? `<p>Submitted: ${escapeHtml(payload.createdAt)}</p>` : ''}
       </div>
 
       <div style="background: #ffffff; padding: 24px; border: 1px solid #eeedf0; border-top: none; border-radius: 0 0 8px 8px;">
@@ -117,6 +120,14 @@ ${escapeHtml(payload.message)}
         error: result.error.message,
       }
     }
+
+    const confirmation = await resend.emails.send({
+      from: sender,
+      to: payload.email,
+      subject: meeting ? 'Your Trail9ine discovery meeting' : 'Trail9ine received your request',
+      html: `<div style="font:16px/1.6 Arial,sans-serif;color:#19171c"><h1>Trail9ine Media</h1><p>Hi ${escapeHtml(payload.fullName)},</p><p>${meeting ? 'Your discovery meeting is booked.' : 'Thanks for getting in touch. We received your request.'}</p>${meeting ? `<p style="white-space:pre-wrap">${escapeHtml(payload.message.split('\nNotes:')[0])}</p>` : '<p><a href="https://trail9ine.ca/contact#schedule-meeting">Schedule a discovery meeting</a></p>'}<p>Questions or changes? Call <a href="tel:+12896236463">+1 (289) 623-6463</a>.</p></div>`,
+    }, idempotencyKey ? { idempotencyKey: idempotencyKey + '-visitor' } : undefined)
+    if (confirmation.error) return { success: false, error: confirmation.error.message }
 
     return {
       success: true,

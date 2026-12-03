@@ -1145,6 +1145,18 @@ body:has(.enquiry-dialog[open]) { overflow: hidden; }
 .enquiry-dialog .form-submit .arrow-icon { display: none; }
 .audit-privacy { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: center; }
 .audit-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.audit-alternatives { display: grid; gap: 9px; text-align: center; margin-top: 14px; font-size: 13px; }
+.audit-alternatives > span { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.audit-alternatives > span::before, .audit-alternatives > span::after { content: ''; height: 1px; flex: 1; background: var(--line); }
+.studio-site a.direct-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); min-height: 44px; padding: 8px 14px; }
+.audit-alternatives > a:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.meeting-booking { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 6vw, 90px); padding-block: 48px; border-top: 1px solid var(--line); }
+.meeting-booking h2 { font-size: clamp(28px, 4vw, 52px); }
+.meeting-booking h3 { margin-top: 22px; margin-bottom: 10px; }
+.meeting-booking legend { margin-bottom: 14px; }
+.meeting-booking .form-submit { margin-top: 18px; justify-content: center; }
+.meeting-booking .form-field label { font-size: 14px; }
+@media (max-width: 760px) { .meeting-booking, .meeting-booking .form-fields { grid-template-columns: 1fr; } }
 @media (max-width: 390px) {
   .enquiry-dialog { padding: 20px; }
   .enquiry-dialog header { margin-bottom: 18px; }
