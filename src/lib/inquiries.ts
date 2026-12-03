@@ -2,9 +2,11 @@ import { z } from 'zod'
 
 export const inquirySchema = z.object({
   fullName: z.string().trim().min(2, 'Please complete this field.').max(200, 'Please keep this under 200 characters.'),
-  businessName: z.string().trim().min(2, 'Please complete this field.').max(200, 'Please keep this under 200 characters.'),
+  businessName: z.string().trim().max(200, 'Please keep this under 200 characters.'),
   email: z.string().trim().email('Enter a valid email address.'),
   phone: z.string().trim().max(80).optional(),
+  preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).or(z.literal('')).optional(),
+  preferredTime: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).or(z.literal('')).optional(),
   serviceInterest: z.enum([
     'social-media',
     'video-production',

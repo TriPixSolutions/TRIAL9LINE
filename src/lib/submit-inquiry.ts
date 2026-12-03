@@ -12,7 +12,16 @@ async function submit(req:NextRequest,slot?:string){
  let body:unknown;try{body=await req.json()}catch{return NextResponse.json({success:false,error:'Please submit a valid form.'},{status:400})}
  const parsed=inquirySchema.safeParse(body)
  if(!parsed.success)return NextResponse.json({success:false,error:'Please complete all required fields correctly.',issues:parsed.error.format()},{status:400})
- const {_hp_website,idempotencyKey,...data}=parsed.data
+ const {_hp_website,idempotencyKey,preferredDate,preferredTime,...fields}=parsed.data
+ const data = {
+  ...fields,
+  businessName: fields.businessName || 'Not provided',
+  message: [
+   fields.message,
+   preferredDate && `Preferred meeting date: ${preferredDate}`,
+   preferredTime && `Preferred meeting time: ${preferredTime}`,
+  ].filter(Boolean).join('\n'),
+ }
  if(_hp_website?.trim())return NextResponse.json({success:true,reference:generateInquiryReference(),message})
  const payload=await getPayloadClient()
  const key=slot ? `meeting:${slot}` : idempotencyKey?.startsWith('meeting:') ? undefined : idempotencyKey || undefined

@@ -241,6 +241,12 @@ body.studio-site { margin: 0; background: var(--paper); color: var(--ink); font:
 .contact-note p { color:var(--muted); font-size:13px; }
 .contact-note small { display:block; margin-top:35px; color:var(--plum); font-size:11px; }
 .contact-form { padding-top:5px; }
+.contact-simple { gap: clamp(30px, 6vw, 88px); }
+.contact-simple .contact-intro .direct-call { margin-top: 20px; }
+.contact-simple .form-fields { gap: 18px; }
+.contact-simple .form-field label { font-size: 14px; }
+.contact-simple .form-submit { justify-content: center; margin-top: 22px; }
+.contact-simple .form-submit .arrow-icon { display: none; }
 .form-intro { margin-bottom:30px; }
 .form-intro h2 { font-size:24px; letter-spacing:-.04em; }
 .form-intro p { color:var(--muted); font-size:11px; margin-top:8px; }
